@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,7 +37,7 @@ h2{font-size:18px;margin:0 0 15px}
 }
 .balance h2{color:#ccc;font-size:12px;letter-spacing:2px}
 .big{font-size:38px;font-weight:bold;margin:10px 0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .amount{font-size:23px;font-weight:bold;margin-top:10px}
 .green{color:#49d69b}
 .red{color:#ff6670}
@@ -96,6 +95,7 @@ input:focus,select:focus{border-color:#e23d49}
  .wrap{padding:12px}
  .big{font-size:32px}
  .amount{font-size:20px}
+ .stats{grid-template-columns:1fr 1fr}
  .transaction{flex-wrap:wrap}
  .txbuttons{width:100%;justify-content:flex-end}
 }
@@ -206,11 +206,16 @@ input:focus,select:focus{border-color:#e23d49}
   <div class="red">－ TOTAL EXPENSES</div>
   <div class="amount" id="spent">₹0.00</div>
  </section>
+ <section class="panel">
+  <div class="green">▣ TOTAL SAVINGS</div>
+  <div class="amount" id="saved">₹0.00</div>
+ </section>
 </div>
 
 <div class="actions">
  <button class="btn primary" onclick="newTransaction('cash')">＋ ADD CASH</button>
  <button class="btn secondary" onclick="newTransaction('expense')">－ ADD EXPENSE</button>
+ <button class="btn secondary" onclick="newTransaction('savings')">▣ ADD SAVINGS</button>
 </div>
 
 <section class="panel" id="transactionForm">
@@ -221,6 +226,7 @@ input:focus,select:focus{border-color:#e23d49}
   <select id="type">
    <option value="expense">Expense</option>
    <option value="cash">Cash Added</option>
+   <option value="savings">Savings</option>
   </select>
  </div>
  <div class="field">
@@ -263,7 +269,6 @@ input:focus,select:focus{border-color:#e23d49}
  <div id="reports"></div>
 </section>
 
-<!-- ADMIN SETTINGS -->
 <section class="panel">
  <h2>⚙️ Admin Settings</h2>
  <h3 style="font-size:15px">Change Admin Password</h3>
@@ -342,6 +347,11 @@ function showReset(){
 }
 
 function createAdmin(){
+ if(getAuth()){
+  showLogin();
+  return message("An Admin account already exists on this browser. Please log in.");
+ }
+
  const p=$("setupPass").value;
  const c=$("setupConfirm").value;
  const pin=$("setupPin").value;
@@ -447,7 +457,7 @@ function money(n){
 function newTransaction(type){
  clearForm();
  $("type").value=type;
- $("formTitle").textContent=type==="cash"?"Add Cash":"Add Expense";
+ $("formTitle").textContent=type==="cash"?"Add Cash":type==="savings"?"Add Savings":"Add Expense";
  $("transactionForm").scrollIntoView({behavior:"smooth"});
 }
 
@@ -518,9 +528,13 @@ function render(){
  const expenses=records.filter(x=>x.type==="expense")
   .reduce((s,x)=>s+x.amount,0);
 
+ const savings=records.filter(x=>x.type==="savings")
+  .reduce((s,x)=>s+x.amount,0);
+
  $("added").textContent=money(cash);
  $("spent").textContent=money(expenses);
- $("balance").textContent=money(cash-expenses);
+ $("saved").textContent=money(savings);
+ $("balance").textContent=money(cash-expenses-savings);
 
  const query=$("search").value.toLowerCase();
 
@@ -530,12 +544,12 @@ function render(){
 
  $("history").innerHTML=list.length?list.map(x=>`
   <div class="transaction">
-   <div>${x.type==="cash"?"💵":"🧾"}</div>
+   <div>${x.type==="cash"?"💵":x.type==="savings"?"▣":"🧾"}</div>
    <div class="txmain">
     <strong>${safe(x.description)}</strong>
     <small>${safe(x.category)} · ${safe(x.date)}</small>
    </div>
-   <strong class="${x.type==="cash"?"green":"red"}">
+   <strong class="${x.type==="cash"?"green":x.type==="savings"?"green":"red"}">
     ${x.type==="cash"?"+":"-"}${money(x.amount)}
    </strong>
    <div class="txbuttons">
@@ -561,17 +575,17 @@ function render(){
 }
 
 (function init() {
-  const account = getAuth();
+ const account=getAuth();
 
-  if (account && account.password && account.pin) {
-    $("setup").classList.add("hidden");
-    $("reset").classList.add("hidden");
-    $("login").classList.remove("hidden");
-  } else {
-    $("setup").classList.remove("hidden");
-    $("login").classList.add("hidden");
-    $("reset").classList.add("hidden");
-  }
+ if(account && account.password && account.pin){
+  $("setup").classList.add("hidden");
+  $("reset").classList.add("hidden");
+  $("login").classList.remove("hidden");
+ }else{
+  $("setup").classList.remove("hidden");
+  $("login").classList.add("hidden");
+  $("reset").classList.add("hidden");
+ }
 })();
 </script>
 </body>
