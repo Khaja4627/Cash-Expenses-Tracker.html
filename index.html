@@ -560,15 +560,18 @@ function render(){
  `).join(""):'<div class="empty">No expenses recorded.</div>';
 }
 
-(function init(){
- const account=getAuth();
+(function init() {
+  const account = getAuth();
 
- if(account){
-  showLogin();
- }else{
-  $("setup").classList.remove("hidden");
-  $("login").classList.add("hidden");
- }
+  if (account && account.password && account.pin) {
+    $("setup").classList.add("hidden");
+    $("reset").classList.add("hidden");
+    $("login").classList.remove("hidden");
+  } else {
+    $("setup").classList.remove("hidden");
+    $("login").classList.add("hidden");
+    $("reset").classList.add("hidden");
+  }
 })();
 </script>
 </body>
