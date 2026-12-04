@@ -9,7 +9,31 @@
 :root{--bg:#0b0b0d;--panel:#171719;--panel2:#202023;--red:#e23d49;--red2:#a91f2b;--text:#f7f7f8;--muted:#a5a5ad;--green:#39c98a;--line:#333338;--shadow:0 14px 32px #0009, inset 0 1px 0 #ffffff0d}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#321216 0,transparent 34%),radial-gradient(circle at 100% 30%,#242424 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
 button,input,select{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1120px;margin:auto;padding:20px}.top{display:flex;align-items:center;gap:13px;margin-bottom:22px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#ff6570,#a91f2b);display:grid;place-items:center;font-size:29px;font-weight:900;box-shadow:0 7px 0 #67141c,0 12px 24px #e23d4940}.brand h1{font-size:clamp(18px,3vw,25px);margin:0;letter-spacing:.5px}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px;letter-spacing:1.4px;text-transform:uppercase}.top-right{margin-left:auto;color:var(--muted);font-size:12px}
-.panel{background:linear-gradient(145deg,#202023,#141416);border:1px solid #ffffff12;border-radius:20px;padding:20px;box-shadow:var(--shadow)}.balance{background:linear-gradient(130deg,#351418,#1b1719 65%,#242426);border-color:#a936403d}.eyebrow{color:#c4bfc1;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}.amount{font-size:clamp(32px,7vw,48px);font-weight:800;margin:8px 0 2px;letter-spacing:-1.5px}.sub{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0}.stat{min-height:112px}.stat .icon{font-size:22px}.stat .num{font-size:24px;font-weight:750;margin-top:8px}.green{color:var(--green)}.red{color:#ff6a75}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}.btn{padding:14px 16px;border-radius:13px;font-weight:750;transition:.18s;box-shadow:0 5px 0 #0005,0 9px 20px #0005}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0005}.primary{background:linear-gradient(145deg,#f35a65,#b92330);color:white}.secondary{background:linear-gradient(145deg,#303034,#202024);color:white;border:1px solid #e23d4955}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.section-title h2{font-size:18px;margin:0}.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}.field label{font-size:12px;color:#c9c9ce}.field input,.field select{width:100%;padding:12px 13px;border-radius:11px;border:1px solid #3a3a40;background:#101012;color:white;outline:none}.field input:focus,.field select:focus{border-color:var(--red);box-shadow:0 0 0 3px #e23d4922}.form-actions{display:flex;gap:9px;margin-top:14px}.form-actions button{flex:1}.hidden{display:none!important}.transactions{display:flex;flex-direction:column;gap:9px}.tx{display:flex;align-items:center;gap:12px;padding:12px;border-radius:13px;background:#101012;border:1px solid #ffffff0b}.tx-icon{width:39px;height:39px;border-radius:12px;background:#2c2022;display:grid;place-items:center;font-size:18px}.tx-main{min-width:0;flex:1}.tx-main strong{display:block;font-size:14px}.tx-main small{color:var(--muted);font-size:11px}.tx-amount{font-weight:800;white-space:nowrap}.tx-tools{display:flex;gap:5px}.mini{background:#29292e;color:#ddd;border-radius:8px;padding:7px 9px;font-size:12px}.mini.delete{color:#ff8189}.empty{text-align:center;color:var(--muted);padding:25px 10px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters input,.filters select{background:#101012;color:white;border:1px solid #3a3a40;border-radius:10px;padding:9px}.footer{text-align:center;color:#777;font-size:11px;padding:24px 0}.overlay{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:18px;z-index:10}.modal{width:min(100%,420px);background:linear-gradient(145deg,#242427,#121214);border:1px solid #ffffff20;border-radius:20px;padding:22px;box-shadow:0 25px 70px #000}.modal h2{margin:0 0 6px}.modal p{color:var(--muted);font-size:13px;line-height:1.5}.modal .field{margin:13px 0}.notice{font-size:12px;color:#d8b7b9;background:#3a1c20;padding:10px 12px;border-radius:10px;line-height:1.45}.tabs{display:flex;gap:8px;margin-bottom:13px}.tab{flex:1;background:#26262a;color:#bbb;border-radius:10px;padding:10px}.tab.active{background:#8f202a;color:white}.reportline{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #333;font-size:13px}.small-muted{color:var(--muted);font-size:12px}
+.panel{background:linear-gradient(145deg,#202023,#141416);border:1px solid #ffffff12;border-radius:20px;padding:20px;box-shadow:var(--shadow)}.balance{background:linear-gradient(130deg,#351418,#1b1719 65%,#242426);border-color:#a936403d}.eyebrow{color:#c4bfc1;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}.amount{font-size:clamp(32px,7vw,48px);font-weight:800;margin:8px 0 2px;letter-spacing:-1.5px}.sub{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0}.stat{min-height:112px}.stat .icon{font-size:22px}.stat .num{font-size:24px;font-weight:750;margin-top:8px}.green{color:var(--green)}.red{color:#ff6a75}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}.btn{padding:14px 16px;border-radius:13px;font-weight:750;transition:.18s;box-shadow:0 5px 0 #0005,0 9px 20px #0005}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0005}.primary{background:linear-gradient(145deg,#f35a65,#b92330);color:white}.secondary{background:linear-gradient(145deg,#303034,#202024);color:white;border:1px solid #e23d4955}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.section-title h2{font-size:18px;margin:0}.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}.field label{font-size:12px;color:#c9c9ce}.field input,.field select{width:100%;padding:12px 13px;border-radius:11px;border:1px solid #3a3a40;background:#101012;color:white;outline:none}.field input:focus,.field select:focus{border-color:var(--red);box-shadow:0 0 0 3px #e23d4922}.form-actions{display:flex;gap:9px;margin-top:14px}.form-actions button{flex:1}.hidden{display:none!important}.transactions{display:flex;flex-direction:column;gap:9px}.tx{display:flex;align-items:center;gap:12px;padding:12px;border-radius:13px;background:#101012;border:1px solid #ffffff0b}.tx-icon{width:39px;height:39px;border-radius:12px;background:#2c2022;display:grid;place-items:center;font-size:18px}.tx-main{min-width:0;flex:1}.tx-main strong{display:block;font-size:14px}.tx-main small{color:var(--muted);font-size:11px}.tx-amount{font-weight:800;white-space:nowrap}.tx-tools{display:flex;gap:5px}.mini{background:#29292e;color:#ddd;border-radius:8px;padding:7px 9px;font-size:12px}.mini.delete{color:#ff8189}.empty{text-align:center;color:var(--muted);padding:25px 10px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters input,.filters select{background:#101012;color:white;border:1px solid #3a3a40;border-radius:10px;padding:9px}. <section class="panel" style="margin-top:14px">
+  <h2>⚙️ Admin Settings</h2>
+
+  <div class="field">
+    <label>Current Password</label>
+    <input type="password" id="currentAdminPass">
+  </div>
+
+  <div class="field">
+    <label>New Password</label>
+    <input type="password" id="newAdminPass">
+  </div>
+
+  <div class="field">
+    <label>Confirm New Password</label>
+    <input type="password" id="confirmAdminPass">
+  </div>
+
+  <button class="btn primary"
+    onclick="changeAdminPassword()">
+    Change Admin Password
+  </button>
+
+  <p id="passwordMessage"></p>
+</section> footer{text-align:center;color:#777;font-size:11px;padding:24px 0}.overlay{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:18px;z-index:10}.modal{width:min(100%,420px);background:linear-gradient(145deg,#242427,#121214);border:1px solid #ffffff20;border-radius:20px;padding:22px;box-shadow:0 25px 70px #000}.modal h2{margin:0 0 6px}.modal p{color:var(--muted);font-size:13px;line-height:1.5}.modal .field{margin:13px 0}.notice{font-size:12px;color:#d8b7b9;background:#3a1c20;padding:10px 12px;border-radius:10px;line-height:1.45}.tabs{display:flex;gap:8px;margin-bottom:13px}.tab{flex:1;background:#26262a;color:#bbb;border-radius:10px;padding:10px}.tab.active{background:#8f202a;color:white}.reportline{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #333;font-size:13px}.small-muted{color:var(--muted);font-size:12px}
 @media(max-width:720px){.wrap{padding:14px}.grid{grid-template-columns:1fr}.panel{padding:16px}.top-right{display:none}.stats{gap:10px}.stat .num{font-size:21px}.tx-tools{flex-direction:column}.actions{position:sticky;bottom:8px;z-index:2}.footer{padding-bottom:35px}}
 </style>
 </head>
@@ -119,6 +143,45 @@ const cats={};expenses.forEach(x=>cats[x.category]=(cats[x.category]||0)+x.amoun
 const q=$('search').value.toLowerCase(),ft=$('filterType').value,fm=$('filterMonth').value;const list=[...records].filter(x=>(ft==='all'||x.type===ft)&&(!fm||x.date.slice(0,7)===fm)&&(`${x.description} ${x.category}`).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));$('txCount').textContent=list.length+' records';$('transactions').innerHTML=list.length?list.map(x=>`<div class="tx"><div class="tx-icon">${x.type==='cash'?'💵':'🧾'}</div><div class="tx-main"><strong>${esc(x.description)}</strong><small>${esc(x.category)} · ${new Date(x.date).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</small></div><div class="tx-amount ${x.type==='cash'?'green':'red'}">${x.type==='cash'?'+':'−'}${money(x.amount)}</div><div class="tx-tools"><button class="mini" onclick="editTx('${x.id}')">Edit</button><button class="mini delete" onclick="deleteTx('${x.id}')">Delete</button></div></div>`).join(''):'<div class="empty">No matching transactions found.</div>'}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 (function init(){if(readAuth())showLogin();else{$('setupBox').classList.remove('hidden');$('loginBox').classList.add('hidden')}})();
+function changeAdminPassword() {
+  const auth = readAuth();
+
+  const current = $("currentAdminPass").value;
+  const newPass = $("newAdminPass").value;
+  const confirm = $("confirmAdminPass").value;
+
+  if (!auth || hash(current) !== auth.password) {
+    $("passwordMessage").textContent =
+      "Incorrect current password!";
+    return;
+  }
+
+  if (newPass.length < 6) {
+    $("passwordMessage").textContent =
+      "Password must be at least 6 characters.";
+    return;
+  }
+
+  if (newPass !== confirm) {
+    $("passwordMessage").textContent =
+      "Passwords do not match!";
+    return;
+  }
+
+  auth.password = hash(newPass);
+
+  localStorage.setItem(
+    AUTH,
+    JSON.stringify(auth)
+  );
+
+  $("currentAdminPass").value = "";
+  $("newAdminPass").value = "";
+  $("confirmAdminPass").value = "";
+
+  $("passwordMessage").textContent =
+    "Admin password changed successfully!";
+} 
 </script>
 </body>
 </html>
