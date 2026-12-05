@@ -1,592 +1,485 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101010">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>K - Cash Expenses Tracker</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:radial-gradient(circle at top,#381419,#101010 48%);
- color:white;font-family:Arial,sans-serif;min-height:100vh
+:root {
+  --bg:#090909; --panel:#171717; --panel2:#202020;
+  --text:#fff; --muted:#aaa; --red:#ff4545;
+  --green:#28c879; --border:#303030;
 }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.wrap{max-width:1050px;margin:auto;padding:18px}
 .hidden{display:none!important}
-.panel{
- background:linear-gradient(145deg,#252527,#151517);
- border:1px solid #ffffff15;border-radius:18px;
- padding:18px;margin-bottom:14px;
- box-shadow:0 12px 28px #0008,inset 0 1px 0 #ffffff10
-}
-.header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.logo{
- width:48px;height:48px;border-radius:14px;
- background:linear-gradient(145deg,#ff626c,#a91f2b);
- display:grid;place-items:center;font-size:29px;font-weight:bold;
- box-shadow:0 6px 0 #64141c
-}
-h1{font-size:21px;margin:0}
-.muted{color:#aaa;font-size:12px;margin-top:5px}
-h2{font-size:18px;margin:0 0 15px}
-.balance{
- background:linear-gradient(130deg,#42151c,#191719);
- border:1px solid #e23d4950
-}
-.balance h2{color:#ccc;font-size:12px;letter-spacing:2px}
-.big{font-size:38px;font-weight:bold;margin:10px 0}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.amount{font-size:23px;font-weight:bold;margin-top:10px}
-.green{color:#49d69b}
-.red{color:#ff6670}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
-.btn{
- padding:13px;border:0;border-radius:11px;
- color:white;font-weight:bold;
- box-shadow:0 5px 0 #0007;transition:.15s
-}
-.btn:active{transform:translateY(3px)}
-.primary{background:linear-gradient(145deg,#f45a65,#ad202c)}
-.secondary{background:linear-gradient(145deg,#3b3b40,#202024);border:1px solid #e23d4955}
-.field{margin:12px 0}
-label{display:block;color:#ccc;font-size:12px;margin-bottom:7px}
-input,select{
- width:100%;padding:12px;border-radius:9px;
- border:1px solid #444;background:#101012;color:white;outline:none
-}
-input:focus,select:focus{border-color:#e23d49}
-.password-wrap{position:relative}
-.password-wrap input{padding-right:48px}
-.eye{
- position:absolute;right:7px;top:50%;transform:translateY(-50%);
- background:none;border:0;color:white;font-size:19px;padding:6px
-}
-.row{display:flex;gap:10px;align-items:center}
-.row>*{flex:1}
-.transaction{
- display:flex;align-items:center;gap:10px;
- padding:12px;background:#101012;border-radius:11px;
- margin:9px 0;border:1px solid #ffffff0c
-}
-.txmain{flex:1;min-width:0}
-.txmain strong{display:block;font-size:14px}
-.txmain small{color:#aaa;font-size:11px}
-.txbuttons{display:flex;gap:5px}
-.mini{background:#333;color:white;border:0;border-radius:7px;padding:7px}
-.delete{color:#ff7580}
-.overlay{
- position:fixed;inset:0;background:#000e;z-index:10;
- display:grid;place-items:center;padding:16px
-}
-.modal{
- width:min(100%,400px);background:#1c1c1f;
- border:1px solid #ffffff20;border-radius:20px;padding:22px;
- box-shadow:0 20px 60px #000
-}
-.modal h2{font-size:23px}
-.message{font-size:13px;color:#ff8289;margin-top:12px}
-.summary{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #333;font-size:13px}
-.section{margin-top:16px}
-.empty{text-align:center;color:#999;padding:20px}
-.footer{text-align:center;color:#777;font-size:11px;padding:20px}
-@media(max-width:600px){
- .wrap{padding:12px}
- .big{font-size:32px}
- .amount{font-size:20px}
- .stats{grid-template-columns:1fr 1fr}
- .transaction{flex-wrap:wrap}
- .txbuttons{width:100%;justify-content:flex-end}
+.auth{max-width:420px;margin:8vh auto;padding:25px}
+.logo{text-align:center;font-size:27px;font-weight:bold;margin-bottom:25px}
+.logo span{color:var(--red)}
+.panel{background:var(--panel);padding:20px;border:1px solid var(--border);
+  border-radius:16px;margin-bottom:15px}
+h2,h3{margin-top:0}
+input,select{width:100%;padding:13px;margin:7px 0 14px;
+  background:#101010;color:white;border:1px solid #444;border-radius:9px}
+button.primary{width:100%;padding:13px;background:var(--red);
+  border:0;border-radius:9px;color:white;font-weight:bold}
+button.secondary{padding:10px;background:#292929;color:white;
+  border:1px solid #444;border-radius:8px}
+.link{background:none;border:0;color:#ff7777;padding:10px 0}
+.error{color:#ff7777;font-size:14px}
+#app{min-height:100vh}
+header{height:60px;position:sticky;top:0;background:#111;
+  border-bottom:1px solid var(--border);display:flex;
+  align-items:center;padding:0 15px;gap:14px;z-index:5}
+#menuBtn{font-size:25px;background:none;border:0;color:white}
+header strong{font-size:17px}
+header .right{margin-left:auto;font-size:12px;color:var(--muted)}
+.layout{display:flex;min-height:calc(100vh - 60px)}
+nav{width:230px;background:#111;padding:15px;border-right:1px solid var(--border)}
+nav button{display:block;width:100%;text-align:left;padding:14px 12px;
+  color:white;background:none;border:0;border-radius:9px;margin:3px 0}
+nav button.active,nav button:hover{background:#292020;color:#ff7777}
+nav .logout{color:#ff7777;margin-top:20px}
+main{padding:22px;width:100%;max-width:1100px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--panel);border:1px solid var(--border);
+  padding:17px;border-radius:14px}
+.stat small{color:var(--muted)}
+.stat h2{margin:12px 0 0;font-size:25px}
+.green{color:var(--green)} .red{color:var(--red)}
+.section{display:none}.section.active{display:block}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.formgrid .wide{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--border)}
+th{color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.action{padding:6px 8px;margin:2px;border:1px solid #555;
+  background:#252525;color:white;border-radius:6px}
+.note{color:var(--muted);font-size:13px;line-height:1.5}
+@media(max-width:700px){
+  .layout{display:block}
+  nav{display:none;position:fixed;top:60px;bottom:0;left:0;
+    z-index:10;width:260px;box-shadow:10px 0 30px #000}
+  nav.open{display:block}
+  main{padding:14px}
+  .cards{gap:9px}
+  .stat{padding:13px}
+  .stat h2{font-size:21px}
+  .formgrid{grid-template-columns:1fr}
+  .formgrid .wide{grid-column:auto}
 }
 </style>
 </head>
 <body>
 
-<!-- LOGIN / FIRST TIME SETUP -->
-<div id="authScreen" class="overlay">
-<div class="modal">
- <div class="header">
-  <div class="logo">K</div>
-  <div>
-   <h1>CASH EXPENSES TRACKER</h1>
-   <div class="muted">Private Admin Dashboard</div>
+<!-- LOGIN / REGISTER -->
+<div id="authPage" class="auth">
+  <div class="logo"><span>K</span> Cash Expenses Tracker</div>
+  <div class="panel">
+    <h2 id="authTitle">Login</h2>
+    <p class="note" id="authInfo">Login to view your private cash records.</p>
+    <div id="nameField" class="hidden">
+      <label>Your name</label>
+      <input id="fullName" placeholder="Enter your name">
+    </div>
+    <label>Email address</label>
+    <input id="email" type="email" autocomplete="email" placeholder="Enter email">
+    <label>Password</label>
+    <input id="password" type="password" autocomplete="current-password"
+      placeholder="Enter password">
+    <button class="primary" id="authBtn">Login</button>
+    <p id="authError" class="error"></p>
+    <button class="link" id="forgotBtn">Forgot password?</button>
+    <button class="link" id="toggleAuth">Create a new account</button>
   </div>
- </div>
-
- <div id="setup">
-  <h2>Create Admin Password</h2>
-  <p class="muted">This setup is required only once per browser.</p>
-  <div class="field">
-   <label>Create Password</label>
-   <div class="password-wrap">
-    <input id="setupPass" type="password">
-    <button class="eye" onclick="eye('setupPass',this)">👁</button>
-   </div>
-  </div>
-  <div class="field">
-   <label>Confirm Password</label>
-   <div class="password-wrap">
-    <input id="setupConfirm" type="password">
-    <button class="eye" onclick="eye('setupConfirm',this)">👁</button>
-   </div>
-  </div>
-  <div class="field">
-   <label>Recovery PIN (4-8 digits)</label>
-   <div class="password-wrap">
-    <input id="setupPin" type="password" inputmode="numeric" maxlength="8">
-    <button class="eye" onclick="eye('setupPin',this)">👁</button>
-   </div>
-  </div>
-  <button class="btn primary" style="width:100%" onclick="createAdmin()">CREATE ADMIN ACCOUNT</button>
- </div>
-
- <div id="login" class="hidden">
-  <h2>Admin Login</h2>
-  <p class="muted">Enter your existing password.</p>
-  <div class="field">
-   <label>Password</label>
-   <div class="password-wrap">
-    <input id="loginPass" type="password" onkeydown="if(event.key==='Enter')loginAdmin()">
-    <button class="eye" onclick="eye('loginPass',this)">👁</button>
-   </div>
-  </div>
-  <button class="btn primary" style="width:100%" onclick="loginAdmin()">LOGIN</button>
-  <button class="mini" style="width:100%;margin-top:12px" onclick="showReset()">Forgot Password?</button>
- </div>
-
- <div id="reset" class="hidden">
-  <h2>Reset Admin Password</h2>
-  <div class="field">
-   <label>Recovery PIN</label>
-   <div class="password-wrap">
-    <input id="resetPin" type="password">
-    <button class="eye" onclick="eye('resetPin',this)">👁</button>
-   </div>
-  </div>
-  <div class="field">
-   <label>New Password</label>
-   <div class="password-wrap">
-    <input id="resetPass" type="password">
-    <button class="eye" onclick="eye('resetPass',this)">👁</button>
-   </div>
-  </div>
-  <button class="btn primary" style="width:100%" onclick="resetAdmin()">RESET PASSWORD</button>
-  <button class="mini" style="width:100%;margin-top:10px" onclick="showLogin()">Back to Login</button>
- </div>
- <div id="authMessage" class="message"></div>
-</div>
+  <p class="note">Each account has its own private records. Use your own email and password.</p>
 </div>
 
-<!-- MAIN WEBSITE -->
-<div id="dashboard" class="hidden">
-<div class="wrap">
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+  <header>
+    <button id="menuBtn" aria-label="Open menu">☰</button>
+    <strong><span style="color:#ff4545">K</span> Cash Expenses Tracker</strong>
+    <span class="right" id="userLabel"></span>
+  </header>
 
-<header class="header">
- <div class="logo">K</div>
- <div style="flex:1">
-  <h1>CASH EXPENSES TRACKER</h1>
-  <div class="muted">Your Daily Cash Manager</div>
- </div>
- <button class="mini" onclick="logout()">Logout</button>
-</header>
+  <div class="layout">
+    <nav id="sidebar">
+      <button class="active" data-page="home">⌂ Home</button>
+      <button data-page="cash">＋ Add Cash</button>
+      <button data-page="expenses">▣ Total Expenses</button>
+      <button data-page="category">◉ Category Wise</button>
+      <button data-page="savings">♧ Cash Savings</button>
+      <button data-page="history">▤ Transaction History</button>
+      <button class="logout" id="logoutBtn">↪ Logout</button>
+    </nav>
 
-<section class="panel balance">
- <h2>AVAILABLE CASH BALANCE</h2>
- <div class="big" id="balance">₹0.00</div>
- <div class="muted">Your current cash in hand</div>
-</section>
+    <main>
+      <section id="home" class="section active">
+        <h2>Home Dashboard</h2>
+        <div class="cards">
+          <div class="stat"><small>Available Cash</small><h2 id="cashBalance">₹0</h2></div>
+          <div class="stat"><small>Total Expenses</small><h2 class="red" id="expenseTotal">₹0</h2></div>
+          <div class="stat"><small>Total Savings</small><h2 class="green" id="savingTotal">₹0</h2></div>
+          <div class="stat"><small>Total Cash Added</small><h2 id="cashTotal">₹0</h2></div>
+        </div>
+        <div class="panel" style="margin-top:15px">
+          <h3>Quick Actions</h3>
+          <button class="secondary" data-go="cash">＋ Add Cash</button>
+          <button class="secondary" data-go="expenses">－ Add Expense</button>
+          <button class="secondary" data-go="savings">♧ Manage Savings</button>
+        </div>
+      </section>
 
-<div class="stats">
- <section class="panel">
-  <div class="green">＋ CASH ADDED</div>
-  <div class="amount" id="added">₹0.00</div>
- </section>
- <section class="panel">
-  <div class="red">－ TOTAL EXPENSES</div>
-  <div class="amount" id="spent">₹0.00</div>
- </section>
- <section class="panel">
-  <div class="green">▣ TOTAL SAVINGS</div>
-  <div class="amount" id="saved">₹0.00</div>
- </section>
+      <section id="cash" class="section">
+        <h2>Add Cash</h2>
+        <div class="panel">
+          <form id="cashForm">
+            <label>Cash received from</label>
+            <input id="cashTitle" required placeholder="e.g. Salary, business">
+            <label>Amount (₹)</label>
+            <input id="cashAmount" type="number" min="0.01" step="0.01" required>
+            <button class="primary">Save Cash</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="expenses" class="section">
+        <h2>Total Expenses</h2>
+        <div class="panel">
+          <form id="expenseForm">
+            <label>Expense details</label>
+            <input id="expenseTitle" required placeholder="e.g. Grocery shopping">
+            <div class="formgrid">
+              <div><label>Amount (₹)</label>
+                <input id="expenseAmount" type="number" min="0.01" step="0.01" required>
+              </div>
+              <div><label>Category</label>
+                <select id="expenseCategory">
+                  <option>Food</option><option>Travel</option>
+                  <option>Shopping</option><option>Bills</option>
+                  <option>Medical</option><option>Education</option>
+                  <option>Home</option><option>Other</option>
+                </select>
+              </div>
+            </div>
+            <label>Date</label>
+            <input id="expenseDate" type="date" required>
+            <button class="primary">Save Expense</button>
+          </form>
+        </div>
+        <div class="panel"><h3>Expense Summary</h3>
+          <h2 class="red" id="expensePageTotal">₹0</h2>
+        </div>
+      </section>
+
+      <section id="category" class="section">
+        <h2>Category Wise Expenses</h2>
+        <div class="panel tablewrap">
+          <table><thead><tr><th>Category</th><th>Total</th></tr></thead>
+          <tbody id="categoryRows"></tbody></table>
+        </div>
+      </section>
+
+      <section id="savings" class="section">
+        <h2>Cash Savings</h2>
+        <div class="cards">
+          <div class="stat"><small>Total Savings</small><h2 class="green" id="savingsPageTotal">₹0</h2></div>
+          <div class="stat"><small>Available Cash</small><h2 id="savingsCashBalance">₹0</h2></div>
+        </div>
+        <div class="panel" style="margin-top:15px">
+          <h3>Move Cash to Savings</h3>
+          <form id="saveForm">
+            <label>Amount (₹)</label>
+            <input id="saveAmount" type="number" min="0.01" step="0.01" required>
+            <button class="primary">Add to Savings</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>Withdraw from Savings</h3>
+          <form id="withdrawForm">
+            <label>Amount (₹)</label>
+            <input id="withdrawAmount" type="number" min="0.01" step="0.01" required>
+            <button class="primary">Withdraw to Cash</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="history" class="section">
+        <h2>Transaction History</h2>
+        <div class="panel tablewrap">
+          <table>
+            <thead><tr><th>Date</th><th>Details</th><th>Type</th><th>Amount</th><th>Actions</th></tr></thead>
+            <tbody id="historyRows"></tbody>
+          </table>
+          <p id="emptyHistory" class="note">No transactions yet.</p>
+        </div>
+      </section>
+    </main>
+  </div>
 </div>
 
-<div class="actions">
- <button class="btn primary" onclick="newTransaction('cash')">＋ ADD CASH</button>
- <button class="btn secondary" onclick="newTransaction('expense')">－ ADD EXPENSE</button>
- <button class="btn secondary" onclick="newTransaction('savings')">▣ ADD SAVINGS</button>
-</div>
+<script type="module">
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  sendPasswordResetEmail, signOut, onAuthStateChanged,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {
+  getFirestore, collection, addDoc, query, orderBy, onSnapshot,
+  doc, updateDoc, deleteDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-<section class="panel" id="transactionForm">
- <h2 id="formTitle">Add Transaction</h2>
- <input type="hidden" id="editId">
- <div class="field">
-  <label>Transaction Type</label>
-  <select id="type">
-   <option value="expense">Expense</option>
-   <option value="cash">Cash Added</option>
-   <option value="savings">Savings</option>
-  </select>
- </div>
- <div class="field">
-  <label>Amount (₹)</label>
-  <input type="number" id="amount" min="0.01" step="0.01" placeholder="Enter amount">
- </div>
- <div class="field">
-  <label>Category</label>
-  <select id="category">
-   <option>Food</option><option>Travel</option>
-   <option>Groceries</option><option>Shopping</option>
-   <option>Bills</option><option>Health</option>
-   <option>Salary / Income</option><option>Other</option>
-  </select>
- </div>
- <div class="field">
-  <label>Description</label>
-  <input id="description" placeholder="Where did you spend?">
- </div>
- <div class="field">
-  <label>Date</label>
-  <input type="date" id="date">
- </div>
- <div class="row">
-  <button class="btn primary" onclick="saveTransaction()">SAVE</button>
-  <button class="btn secondary" onclick="clearForm()">CLEAR</button>
- </div>
-</section>
+/* Replace these values with your Firebase project's web app config */
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyD1qHs25WtlbnqVtxu2CT2x2Zv28-TQlKU",
+  authDomain: "cash-expenses-tracker-1ed76.firebaseapp.com",
+  projectId: "cash-expenses-tracker-1ed76",
+  storageBucket: "cash-expenses-tracker-1ed76.firebasestorage.app",
+  messagingSenderId: "519130931570",
+  appId: "1:519130931570:web:7684f783cf196f5745fdeb",
+  measurementId: "G-W5WXLRPM1G"
+};
 
-<section class="panel">
- <h2>Transaction History</h2>
- <input id="search" placeholder="Search expenses..." oninput="render()">
- <div class="section" id="history">
-  <div class="empty">No transactions yet.</div>
- </div>
-</section>
+const appFirebase = initializeApp(firebaseConfig);
+const auth = getAuth(appFirebase);
+const db = getFirestore(appFirebase);
 
-<section class="panel">
- <h2>Expense Reports</h2>
- <div id="reports"></div>
-</section>
+let currentUser = null;
+let records = [];
+let stopListening = null;
+let isRegister = false;
 
-<section class="panel">
- <h2>⚙️ Admin Settings</h2>
- <h3 style="font-size:15px">Change Admin Password</h3>
- <div class="field">
-  <label>Current Password</label>
-  <div class="password-wrap">
-   <input id="currentPass" type="password">
-   <button class="eye" onclick="eye('currentPass',this)">👁</button>
-  </div>
- </div>
- <div class="field">
-  <label>New Password</label>
-  <div class="password-wrap">
-   <input id="newPass" type="password">
-   <button class="eye" onclick="eye('newPass',this)">👁</button>
-  </div>
- </div>
- <div class="field">
-  <label>Confirm New Password</label>
-  <div class="password-wrap">
-   <input id="confirmNew" type="password">
-   <button class="eye" onclick="eye('confirmNew',this)">👁</button>
-  </div>
- </div>
- <button class="btn primary" style="width:100%" onclick="changePassword()">CHANGE PASSWORD</button>
- <div id="changeMessage" class="message"></div>
-</section>
+const $ = id => document.getElementById(id);
+const money = n => "₹" + Number(n || 0).toLocaleString("en-IN",
+  {minimumFractionDigits:2,maximumFractionDigits:2});
+const today = new Date().toISOString().slice(0,10);
+$("expenseDate").value = today;
 
-<div class="footer">K CASH EXPENSES TRACKER · Manage Every Rupee</div>
-</div>
-</div>
+function showError(message) {
+  $("authError").textContent = message;
+}
+function showAuth(register=false) {
+  isRegister = register;
+  $("authTitle").textContent = register ? "Create Account" : "Login";
+  $("authInfo").textContent = register
+    ? "Create your own private account."
+    : "Login to view your private cash records.";
+  $("authBtn").textContent = register ? "Create Account" : "Login";
+  $("nameField").classList.toggle("hidden", !register);
+  $("forgotBtn").classList.toggle("hidden", register);
+  $("toggleAuth").textContent = register
+    ? "Already have an account? Login" : "Create a new account";
+  $("password").autocomplete = register ? "new-password" : "current-password";
+  showError("");
+}
+$("toggleAuth").onclick = () => showAuth(!isRegister);
 
-<script>
-const AUTH="K_ADMIN_ACCOUNT_V2";
-const DATA="K_CASH_RECORDS_V2";
-let records=[];
+$("authBtn").onclick = async () => {
+  showError("");
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  if (!email || !password) return showError("Enter your email and password.");
+  try {
+    if (isRegister) {
+      const name = $("fullName").value.trim();
+      if (!name) return showError("Enter your name.");
+      const credential = await createUserWithEmailAndPassword(auth,email,password);
+      await updateProfile(credential.user,{displayName:name});
+    } else {
+      await signInWithEmailAndPassword(auth,email,password);
+    }
+  } catch (e) {
+    showError(e.code === "auth/email-already-in-use" ? "This email is already registered."
+      : e.code === "auth/weak-password" ? "Use a password with at least 6 characters."
+      : e.code === "auth/invalid-credential" ? "Incorrect email or password."
+      : e.message);
+  }
+};
 
-const $=id=>document.getElementById(id);
+$("forgotBtn").onclick = async () => {
+  const email = $("email").value.trim();
+  if (!email) return showError("Enter your email address first.");
+  try {
+    await sendPasswordResetEmail(auth,email);
+    showError("Password reset email sent. Check your inbox.");
+  } catch(e) { showError(e.message); }
+};
 
-function hash(value){
- let h=2166136261;
- for(let i=0;i<value.length;i++){
-  h^=value.charCodeAt(i);
-  h=Math.imul(h,16777619);
- }
- return (h>>>0).toString(16);
+$("logoutBtn").onclick = () => signOut(auth);
+$("menuBtn").onclick = () => $("sidebar").classList.toggle("open");
+
+function go(page) {
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  $(page).classList.add("active");
+  document.querySelectorAll("nav button[data-page]").forEach(b=>
+    b.classList.toggle("active",b.dataset.page===page));
+  $("sidebar").classList.remove("open");
+}
+document.querySelectorAll("[data-page]").forEach(b=>
+  b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll("[data-go]").forEach(b=>
+  b.onclick=()=>go(b.dataset.go));
+
+function userRecords() {
+  return collection(db,"users",currentUser.uid,"transactions");
+}
+async function addRecord(data) {
+  if (!currentUser) return;
+  await addDoc(userRecords(),{
+    ...data, createdAt:serverTimestamp()
+  });
+}
+function startRecords() {
+  if (stopListening) stopListening();
+  const q = query(userRecords(),orderBy("date","desc"));
+  stopListening = onSnapshot(q,snapshot=>{
+    records = snapshot.docs.map(d=>({id:d.id,...d.data()}));
+    render();
+  },error=>alert("Could not load records: "+error.message));
 }
 
-function getAuth(){
- try{return JSON.parse(localStorage.getItem(AUTH))}
- catch(e){return null}
+function totals() {
+  let cashIn=0, expenses=0, savings=0, withdrawals=0;
+  records.forEach(r=>{
+    const a=Number(r.amount||0);
+    if(r.type==="cash") cashIn+=a;
+    if(r.type==="expense") expenses+=a;
+    if(r.type==="save") savings+=a;
+    if(r.type==="withdraw") withdrawals+=a;
+  });
+  const saved = savings-withdrawals;
+  return {cashIn,expenses,saved,balance:cashIn-expenses-savings+withdrawals};
 }
 
-function eye(id,button){
- const input=$(id);
- input.type=input.type==="password"?"text":"password";
- button.textContent=input.type==="text"?"🙈":"👁";
+function render() {
+  const t=totals();
+  $("cashBalance").textContent=money(t.balance);
+  $("expenseTotal").textContent=money(t.expenses);
+  $("savingTotal").textContent=money(t.saved);
+  $("cashTotal").textContent=money(t.cashIn);
+  $("expensePageTotal").textContent=money(t.expenses);
+  $("savingsPageTotal").textContent=money(t.saved);
+  $("savingsCashBalance").textContent=money(t.balance);
+
+  const categories={};
+  records.filter(r=>r.type==="expense").forEach(r=>{
+    categories[r.category]=(categories[r.category]||0)+Number(r.amount);
+  });
+  $("categoryRows").innerHTML=Object.entries(categories).length
+    ? Object.entries(categories).map(([name,total])=>
+      `<tr><td>${safe(name)}</td><td>${money(total)}</td></tr>`).join("")
+    : '<tr><td colspan="2">No expenses yet</td></tr>';
+
+  $("historyRows").innerHTML=records.map(r=>`
+    <tr>
+      <td>${safe(r.date||"")}</td>
+      <td>${safe(r.title||"")}</td>
+      <td>${safe(typeName(r.type))}</td>
+      <td>${money(r.amount)}</td>
+      <td>
+        <button class="action" data-edit="${r.id}">Edit</button>
+        <button class="action" data-delete="${r.id}">Delete</button>
+      </td>
+    </tr>`).join("");
+  $("emptyHistory").classList.toggle("hidden",records.length>0);
+
+  document.querySelectorAll("[data-edit]").forEach(b=>
+    b.onclick=()=>editRecord(b.dataset.edit));
+  document.querySelectorAll("[data-delete]").forEach(b=>
+    b.onclick=()=>removeRecord(b.dataset.delete));
+}
+function safe(value) {
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+function typeName(type) {
+  return ({cash:"Cash Added",expense:"Expense",save:"Savings Added",
+    withdraw:"Savings Withdrawal"})[type]||type;
+}
+function validAmount(value) {
+  const n=Number(value);
+  if(!Number.isFinite(n)||n<=0) {
+    alert("Enter an amount greater than zero."); return null;
+  }
+  return n;
+}
+$("cashForm").onsubmit=async e=>{
+  e.preventDefault();
+  const amount=validAmount($("cashAmount").value); if(!amount)return;
+  await addRecord({type:"cash",title:$("cashTitle").value.trim(),
+    amount,date:today});
+  e.target.reset(); alert("Cash added successfully.");
+};
+$("expenseForm").onsubmit=async e=>{
+  e.preventDefault();
+  const amount=validAmount($("expenseAmount").value); if(!amount)return;
+  if(amount>totals().balance) return alert("Not enough available cash.");
+  await addRecord({type:"expense",title:$("expenseTitle").value.trim(),
+    category:$("expenseCategory").value,amount,date:$("expenseDate").value});
+  e.target.reset(); $("expenseDate").value=today;
+  alert("Expense saved successfully.");
+};
+$("saveForm").onsubmit=async e=>{
+  e.preventDefault();
+  const amount=validAmount($("saveAmount").value); if(!amount)return;
+  if(amount>totals().balance) return alert("Not enough available cash.");
+  await addRecord({type:"save",title:"Moved to savings",amount,date:today});
+  e.target.reset(); alert("Savings added successfully.");
+};
+$("withdrawForm").onsubmit=async e=>{
+  e.preventDefault();
+  const amount=validAmount($("withdrawAmount").value); if(!amount)return;
+  if(amount>totals().saved) return alert("Not enough savings to withdraw.");
+  await addRecord({type:"withdraw",title:"Savings withdrawn",amount,date:today});
+  e.target.reset(); alert("Savings withdrawn to cash.");
+};
+
+async function editRecord(id) {
+  const r=records.find(x=>x.id===id); if(!r)return;
+  const title=prompt("Edit details:",r.title||"");
+  if(title===null)return;
+  const amountText=prompt("Edit amount:",r.amount);
+  if(amountText===null)return;
+  const amount=validAmount(amountText); if(!amount)return;
+  try {
+    await updateDoc(doc(db,"users",currentUser.uid,"transactions",id),
+      {title:title.trim(),amount});
+  } catch(e){alert(e.message);}
+}
+async function removeRecord(id) {
+  if(!confirm("Delete this transaction?"))return;
+  try {
+    await deleteDoc(doc(db,"users",currentUser.uid,"transactions",id));
+  } catch(e){alert(e.message);}
 }
 
-function message(text){
- $("authMessage").textContent=text;
-}
-
-function showLogin(){
- $("setup").classList.add("hidden");
- $("reset").classList.add("hidden");
- $("login").classList.remove("hidden");
- message("");
-}
-
-function showReset(){
- $("setup").classList.add("hidden");
- $("login").classList.add("hidden");
- $("reset").classList.remove("hidden");
- message("");
-}
-
-function createAdmin(){
- if(getAuth()){
-  showLogin();
-  return message("An Admin account already exists on this browser. Please log in.");
- }
-
- const p=$("setupPass").value;
- const c=$("setupConfirm").value;
- const pin=$("setupPin").value;
-
- if(p.length<6)return message("Password must contain at least 6 characters.");
- if(p!==c)return message("Passwords do not match.");
- if(!/^[0-9]{4,8}$/.test(pin))return message("Recovery PIN must be 4-8 digits.");
-
- localStorage.setItem(AUTH,JSON.stringify({
-  password:hash(p),pin:hash(pin)
- }));
-
- $("setupPass").value="";
- $("setupConfirm").value="";
- $("setupPin").value="";
- showLogin();
- message("Admin account created. Please log in.");
-}
-
-function loginAdmin(){
- const account=getAuth();
- if(!account)return message("Please create an Admin account first.");
-
- if(hash($("loginPass").value)!==account.password){
-  return message("Incorrect password.");
- }
-
- $("loginPass").value="";
- $("authScreen").classList.add("hidden");
- $("dashboard").classList.remove("hidden");
- loadData();
-}
-
-function resetAdmin(){
- const account=getAuth();
- const pin=$("resetPin").value;
- const pass=$("resetPass").value;
-
- if(!account || hash(pin)!==account.pin)
-  return message("Incorrect recovery PIN.");
-
- if(pass.length<6)
-  return message("New password must have at least 6 characters.");
-
- account.password=hash(pass);
- localStorage.setItem(AUTH,JSON.stringify(account));
-
- $("resetPin").value="";
- $("resetPass").value="";
- showLogin();
- message("Password reset. Please log in.");
-}
-
-function changePassword(){
- const account=getAuth();
- const current=$("currentPass").value;
- const pass=$("newPass").value;
- const confirm=$("confirmNew").value;
-
- if(!account || hash(current)!==account.password)
-  return $("changeMessage").textContent="Incorrect current password.";
-
- if(pass.length<6)
-  return $("changeMessage").textContent="Minimum 6 characters required.";
-
- if(pass!==confirm)
-  return $("changeMessage").textContent="New passwords do not match.";
-
- account.password=hash(pass);
- localStorage.setItem(AUTH,JSON.stringify(account));
-
- $("currentPass").value="";
- $("newPass").value="";
- $("confirmNew").value="";
-
- $("changeMessage").textContent="Password changed successfully!";
-}
-
-function logout(){
- $("dashboard").classList.add("hidden");
- $("authScreen").classList.remove("hidden");
- showLogin();
-}
-
-function loadData(){
- try{records=JSON.parse(localStorage.getItem(DATA)||"[]")}
- catch(e){records=[]}
- $("date").value=new Date().toISOString().slice(0,10);
- render();
-}
-
-function persist(){
- localStorage.setItem(DATA,JSON.stringify(records));
- render();
-}
-
-function money(n){
- return "₹"+Number(n||0).toLocaleString("en-IN",{
-  minimumFractionDigits:2,maximumFractionDigits:2
- });
-}
-
-function newTransaction(type){
- clearForm();
- $("type").value=type;
- $("formTitle").textContent=type==="cash"?"Add Cash":type==="savings"?"Add Savings":"Add Expense";
- $("transactionForm").scrollIntoView({behavior:"smooth"});
-}
-
-function clearForm(){
- $("editId").value="";
- $("amount").value="";
- $("description").value="";
- $("date").value=new Date().toISOString().slice(0,10);
- $("formTitle").textContent="Add Transaction";
-}
-
-function saveTransaction(){
- const amount=Number($("amount").value);
- if(!amount || amount<=0)return alert("Enter a valid amount.");
-
- const id=$("editId").value||String(Date.now());
-
- const item={
-  id,
-  type:$("type").value,
-  amount,
-  category:$("category").value,
-  description:$("description").value.trim()||$("category").value,
-  date:$("date").value
- };
-
- const index=records.findIndex(x=>x.id===id);
-
- if(index>=0)records[index]=item;
- else records.push(item);
-
- persist();
- clearForm();
-}
-
-function editTransaction(id){
- const x=records.find(r=>r.id===id);
- if(!x)return;
-
- $("editId").value=x.id;
- $("type").value=x.type;
- $("amount").value=x.amount;
- $("category").value=x.category;
- $("description").value=x.description;
- $("date").value=x.date;
- $("formTitle").textContent="Edit Transaction";
-
- $("transactionForm").scrollIntoView({behavior:"smooth"});
-}
-
-function deleteTransaction(id){
- if(!confirm("Delete this transaction?"))return;
- records=records.filter(x=>x.id!==id);
- persist();
-}
-
-function safe(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function render(){
- const cash=records.filter(x=>x.type==="cash")
-  .reduce((s,x)=>s+x.amount,0);
-
- const expenses=records.filter(x=>x.type==="expense")
-  .reduce((s,x)=>s+x.amount,0);
-
- const savings=records.filter(x=>x.type==="savings")
-  .reduce((s,x)=>s+x.amount,0);
-
- $("added").textContent=money(cash);
- $("spent").textContent=money(expenses);
- $("saved").textContent=money(savings);
- $("balance").textContent=money(cash-expenses-savings);
-
- const query=$("search").value.toLowerCase();
-
- const list=[...records]
-  .filter(x=>(x.description+" "+x.category).toLowerCase().includes(query))
-  .sort((a,b)=>b.date.localeCompare(a.date));
-
- $("history").innerHTML=list.length?list.map(x=>`
-  <div class="transaction">
-   <div>${x.type==="cash"?"💵":x.type==="savings"?"▣":"🧾"}</div>
-   <div class="txmain">
-    <strong>${safe(x.description)}</strong>
-    <small>${safe(x.category)} · ${safe(x.date)}</small>
-   </div>
-   <strong class="${x.type==="cash"?"green":x.type==="savings"?"green":"red"}">
-    ${x.type==="cash"?"+":"-"}${money(x.amount)}
-   </strong>
-   <div class="txbuttons">
-    <button class="mini" onclick="editTransaction('${x.id}')">Edit</button>
-    <button class="mini delete" onclick="deleteTransaction('${x.id}')">Delete</button>
-   </div>
-  </div>
- `).join(""):'<div class="empty">No transactions found.</div>';
-
- const categories={};
- records.filter(x=>x.type==="expense").forEach(x=>{
-  categories[x.category]=(categories[x.category]||0)+x.amount;
- });
-
- const entries=Object.entries(categories)
-  .sort((a,b)=>b[1]-a[1]);
-
- $("reports").innerHTML=entries.length?entries.map(([name,value])=>`
-  <div class="summary">
-   <span>${safe(name)}</span><strong>${money(value)}</strong>
-  </div>
- `).join(""):'<div class="empty">No expenses recorded.</div>';
-}
-
-(function init() {
- const account=getAuth();
-
- if(account && account.password && account.pin){
-  $("setup").classList.add("hidden");
-  $("reset").classList.add("hidden");
-  $("login").classList.remove("hidden");
- }else{
-  $("setup").classList.remove("hidden");
-  $("login").classList.add("hidden");
-  $("reset").classList.add("hidden");
- }
-})();
+onAuthStateChanged(auth,user=>{
+  currentUser=user;
+  if(user) {
+    $("authPage").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    $("userLabel").textContent=user.email||"Account";
+    go("home");
+    startRecords();
+  } else {
+    if(stopListening) stopListening();
+    stopListening=null; records=[];
+    $("app").classList.add("hidden");
+    $("authPage").classList.remove("hidden");
+    $("password").value="";
+    showAuth(false);
+  }
+});
 </script>
 </body>
 </html>
