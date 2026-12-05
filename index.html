@@ -1009,6 +1009,15 @@ onAuthStateChanged(auth,user=>{
     showAuth(false);
   }
 });
+  function showDashboard() {
+    document.getElementById("authPage").style.display = "none";
+    document.getElementById("app").style.display = "block";
+}
+
+function showLogin() {
+    document.getElementById("authPage").style.display = "block";
+    document.getElementById("app").style.display = "none";
+}
 </script>
 </body>
 </html>
