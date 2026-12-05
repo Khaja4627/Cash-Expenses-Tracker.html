@@ -7,9 +7,7 @@
  
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#080808">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-
+<meta name="mobile-web-app-capable" content="yes">
 <title>K-Cash Expenses Tracker</title>
 
 <style>
@@ -474,7 +472,8 @@ $("closeMenu").onclick=()=>{$("menu").style.display="none";};
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.error("Service worker error:", error));
+      .then(() => console.log("K-Cash app ready"))
+      .catch(error => console.error(error));
   });
 }
 </script>
